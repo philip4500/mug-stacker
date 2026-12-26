@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mug Stacker – design your own 3D-printed mug spacer</title>
+  <meta name="description" content="Design a 3D-printable spacer that lets your mugs stack safely. Set the mug size, pick a cut-out or upload your own DXF, and export STL, 3MF or STEP. Free, runs in your browser.">
+  <meta property="og:title" content="Mug Stacker">
+  <meta property="og:description" content="Design a 3D-printable spacer that fits your mugs. Free, runs in your browser.">
+  <meta name="theme-color" content="#eceef1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161719" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "earcut": "./vendor/earcut.js" } }</script>
+  <script src="vendor/clipper.js"></script>
+  <script type="module" src="js/app.js"></script>
+  <!-- Anonymous visit statistics (GoatCounter, no cookies). -->
+  <script data-goatcounter="https://tangerstad-portfolio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <main class="stage" id="stage">
+    <canvas id="view" tabindex="0" data-i18n-aria="viewLabel"></canvas>
+    <header class="title"><h1>Mug Stacker</h1><p id="summary" aria-live="polite"></p></header>
+    <div class="segmented view-mode" role="radiogroup" data-i18n-aria="viewMode">
+      <label><input type="radio" name="mode" value="part" checked><span data-i18n="modePart"></span></label>
+      <label><input type="radio" name="mode" value="stack"><span data-i18n="modeStack"></span></label>
+    </div>
+    <div class="notices" id="notices" role="status"></div>
+    <div class="drop" id="drop" hidden><p data-i18n="dropHere"></p></div>
+  </main>
+
+  <aside class="panel" data-i18n-aria="settings">
+    <div class="scroll">
+      <section>
+        <h2 data-i18n="mug"></h2>
+        <div class="group">
+          <div class="row"><label for="preset" data-i18n="size"></label><select id="preset"></select></div>
+          <div class="diagram">
+            <svg viewBox="0 0 240 104" aria-hidden="true">
+              <path class="mug" d="M66 14 L78 84 Q79 90 86 90 L138 90 Q145 90 146 84 L158 14"/>
+              <path class="mug" d="M155 32 Q186 28 184 50 Q182 70 149 68"/>
+              <path class="dim" d="M70 14 H154 M70 9 V19 M154 9 V19"/><path class="dim" d="M80 98 H144 M80 93 V103 M144 93 V103"/>
+              <text x="112" y="30">A</text><text x="112" y="84">B</text>
+            </svg>
+          </div>
+          <div class="row slider" data-param="mouth"></div>
+          <div class="row slider" data-param="foot"></div>
+        </div>
+        <p class="note" data-i18n="measureHint"></p>
+      </section>
+
+      <section>
+        <h2 data-i18n="cutout"></h2>
+        <div class="tiles" id="tiles" role="radiogroup" data-i18n-aria="cutout"></div>
+        <button class="upload" id="upload" type="button">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V3.5M6.5 7 10 3.5 13.500 7M3.500 12.500V15A1.500 1.500 0 0 0 5 16.500H15A1.500 1.500 0 0 0 16.500 15V12.500"/></svg>
+          <span><b data-i18n="upload"></b><small id="fileInfo"></small></span>
+        </button>
+        <input type="file" id="file" accept=".dxf,.svg" hidden>
+        <div class="group" id="adjust">
+          <div class="row slider" data-param="size"></div>
+          <div class="row slider" data-param="rot"></div>
+          <div class="row slider" data-param="dx"></div>
+          <div class="row slider" data-param="dy"></div>
+          <div class="row"><label for="mirror" data-i18n="mirror"></label><input class="switch" type="checkbox" role="switch" id="mirror"></div>
+          <div class="row"><button class="plain" id="centre" type="button" data-i18n="centre"></button></div>
+        </div>
+      </section>
+
+      <details>
+        <summary data-i18n="advanced"></summary>
+        <div class="group">
+          <div class="row slider" data-param="clearance"></div>
+          <div class="row slider" data-param="depth"></div>
+          <div class="row slider" data-param="floor"></div>
+          <div class="row slider" data-param="wall"></div>
+          <div class="row slider" data-param="rim"></div>
+          <div class="row"><label for="bridges" data-i18n="bridges"></label><input class="switch" type="checkbox" role="switch" id="bridges" checked></div>
+        </div>
+        <p class="note" data-i18n="bridgesHint"></p>
+      </details>
+
+      <section>
+        <h2 data-i18n="preview"></h2>
+        <div class="group"><div class="row"><span data-i18n="colour"></span><div class="swatches" id="swatches" role="radiogroup" data-i18n-aria="colour"></div></div></div>
+      </section>
+
+      <section class="links">
+        <button class="plain" id="share" type="button" data-i18n="share"></button>
+        <button class="plain" id="reset" type="button" data-i18n="reset"></button>
+      </section>
+      <p class="note foot"><span data-i18n="privacy"></span> <a href="https://github.com/philip4500/mug-stacker" data-i18n="source"></a> · <button class="inline" id="lang" type="button"></button></p>
+    </div>
+
+    <footer class="actions">
+      <button class="primary" id="slicer" type="button" data-i18n="openSlicer"></button>
+      <div class="secondary">
+        <p data-i18n="download"></p><p data-i18n="tryFirst"></p>
+        <button type="button" data-export="stl">STL</button>
+        <button type="button" data-export="3mf">3MF</button>
+        <button type="button" data-export="step">STEP</button>
+        <button type="button" data-export="ring" data-i18n="testRing" data-i18n-title="testRingHint"></button>
+      </div>
+    </footer>
+  </aside>
+
+  <dialog id="help">
+    <h2 data-i18n="helpTitle"></h2>
+    <p data-i18n="helpBody"></p>
+    <ul><li data-i18n="helpChrome"></li><li data-i18n="helpDefault"></li></ul>
+    <form method="dialog"><button class="primary" data-i18n="ok"></button></form>
+  </dialog>
+</body>
+</html>

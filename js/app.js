@@ -2,7 +2,7 @@ import { buildProfile, buildMesh, processCut, circle } from './geometry.js';
 import { toSTL, to3MF, toSTEP } from './exporters.js';
 import { parseDXF, parseSVG, normalise } from './importers.js';
 import { SHAPES, DEFAULT_SIZE } from './shapes.js';
-import { createViewer } from './viewer.js';
+import { createViewer } from './viewer.js?v=4';
 import { STR } from './i18n.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];

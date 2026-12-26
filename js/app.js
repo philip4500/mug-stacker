@@ -12,7 +12,7 @@ const t = k => STR[lang][k];
 const fmt = (x, d = 1) => x.toLocaleString(lang, { maximumFractionDigits: d });
 
 // Statistics never include file names or shapes, only which button was used.
-const track = name => window.goatcounter?.count?.({ path: `mug-stacker-${name}`, title: `Mug Stacker: ${name}`, event: true });
+const track = name => window.goatcounter?.count?.({ path: name, title: name, event: true });
 
 const PRESETS = { ref: [74, 69.5], esp: [55, 42], cap: [84, 50], std: [78, 60], big: [90, 68], str: [74, 78] };
 const COLORS = ['#f1efe8', '#e9b44c', '#d9694f', '#5b9a84', '#4b78a8', '#3a3b40'];

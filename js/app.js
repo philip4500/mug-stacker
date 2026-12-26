@@ -15,13 +15,13 @@ const fmt = (x, d = 1) => x.toLocaleString(lang, { maximumFractionDigits: d });
 const track = name => window.goatcounter?.count?.({ path: name, title: name, event: true });
 
 const PRESETS = { ref: [74, 69.5], esp: [55, 42], cap: [84, 50], std: [78, 60], big: [90, 68], str: [74, 78] };
-const COLORS = ['#f1efe8', '#e9b44c', '#d9694f', '#5b9a84', '#4b78a8', '#3a3b40'];
+const COLORS = ['#fbe3a6', '#ffffff', '#d9694f', '#5b9a84', '#3f73b5', '#1d1f29'];
 const PARAMS = {
   mouth: [40, 120, 0.1, 'mm'], foot: [30, 120, 0.1, 'mm'],
   size: [5, 64, 0.5, 'mm'], rot: [-180, 180, 1, '°'], dx: [-30, 30, 0.5, 'mm'], dy: [-30, 30, 0.5, 'mm'],
   clearance: [0, 1.5, 0.05, 'mm'], depth: [3, 15, 0.5, 'mm'], floor: [0.8, 5, 0.05, 'mm'], wall: [0.4, 2.4, 0.02, 'mm'], rim: [1.5, 15, 0.5, 'mm'],
 };
-const DEFAULTS = { mouth: 74, foot: 69.5, size: 60, rot: 0, dx: 0, dy: 0, clearance: 0.25, depth: 8, floor: 1.65, wall: 0.42, rim: 3, shape: 'heart', mirror: false, bridges: true, color: COLORS[1] };
+const DEFAULTS = { mouth: 74, foot: 69.5, size: 60, rot: 0, dx: 0, dy: 0, clearance: 0.25, depth: 8, floor: 1.65, wall: 0.42, rim: 3, shape: 'heart', mirror: false, bridges: true, color: COLORS[0] };
 
 const s = { ...DEFAULTS };
 let custom = null, result = null, toast = null, fileNote = null;

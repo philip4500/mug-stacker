@@ -14,12 +14,12 @@ export function createViewer(canvas) {
   const sun = new THREE.DirectionalLight(0xfff1de, 2.2); sun.position.set(-90, -70, 190); sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -110, right: 110, top: 110, bottom: -110, near: 1, far: 600 }); sun.shadow.normalBias = 0.25; sun.shadow.radius = 6;
   scene.add(sun);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), new THREE.ShadowMaterial({ opacity: 0.16 }));
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), new THREE.ShadowMaterial({ color: 0x0c1c38, opacity: 0.28 }));
   ground.receiveShadow = true; ground.position.z = -0.05; scene.add(ground);
 
   const mat = new THREE.MeshStandardMaterial({ roughness: 0.62, flatShading: false });
   const part = new THREE.Mesh(new THREE.BufferGeometry(), mat); part.castShadow = part.receiveShadow = true; scene.add(part);
-  const glass = new THREE.MeshStandardMaterial({ color: 0xcbb8a4, roughness: 0.25, transparent: true, opacity: 0.17, side: THREE.DoubleSide, depthWrite: false });
+  const glass = new THREE.MeshStandardMaterial({ color: 0xe8f1fb, roughness: 0.25, transparent: true, opacity: 0.17, side: THREE.DoubleSide, depthWrite: false });
   const mugs = new THREE.Group(); scene.add(mugs);
 
   const ctl = new OrbitControls(camera, canvas);

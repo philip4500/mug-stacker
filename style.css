@@ -1,14 +1,40 @@
 :root {
   color-scheme: light dark;
-  --bg: #f3e8d8; --panel: #fbf5ea; --card: #fffdf8; --fill: #f0e5d4; --fill-2: #e0d0b9;
-  --text: #35271d; --muted: #715d4c; --line: #4a2e1a1f; --accent: #a4472a; --on-accent: #ffffff;
-  --thumb: #fff; --seg: #fffdf8; --glass: #fffdf8cc;
+  --bg: #78a9de;
+  --on-bg: #1b2f4d;
+  --track: #b9d2ec;
+  --panel: #d9e7f5;
+  --card: #fffdf6;
+  --fill: #e6eef7;
+  --fill-2: #bdd2e9;
+  --text: #14161f;
+  --muted: #475a75;
+  --line: #1b2f4d1f;
+  --accent: #2b62a3;
+  --primary: #14161f;
+  --on-primary: #f8efd9;
+  --thumb: #fff;
+  --seg: #fffdf6;
+  --glass: #fffdf6d9;
   font: 15px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
 }
 @media (prefers-color-scheme: dark) { :root {
-  --bg: #1e1712; --panel: #271e18; --card: #34281f; --fill: #45362b; --fill-2: #5a483b;
-  --text: #f8eddf; --muted: #c3ad99; --line: #ffe6cc1f; --accent: #efa474; --on-accent: #2f1509;
-  --thumb: #f8eddf; --seg: #7a6352; --glass: #34281fcc;
+  --bg: #1a2d4b;
+  --on-bg: #b4c8e2;
+  --track: #2b4166;
+  --panel: #111c30;
+  --card: #1b2942;
+  --fill: #2a3b5a;
+  --fill-2: #3d5278;
+  --text: #f8f1e0;
+  --muted: #adbfd8;
+  --line: #dbe9ff1f;
+  --accent: #9cc4f0;
+  --primary: #f5ead0;
+  --on-primary: #14161f;
+  --thumb: #f8f1e0;
+  --seg: #54709c;
+  --glass: #1b2942e0;
 } }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -23,9 +49,9 @@ h1, h2, p { margin: 0; }
 #view:active { cursor: grabbing; }
 .title { position: absolute; top: 24px; left: 28px; pointer-events: none; }
 .title h1 { font-size: 28px; line-height: 1.15; letter-spacing: -.02em; }
-.title p { margin-top: 4px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.title p { margin-top: 4px; color: var(--on-bg); font-variant-numeric: tabular-nums; }
 .title span { display: block; }
-.segmented { display: inline-flex; padding: 2px; border-radius: 10px; background: var(--fill); }
+.segmented { display: inline-flex; padding: 2px; border-radius: 10px; background: var(--track); }
 .segmented label { position: relative; cursor: pointer; }
 .segmented input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
 .segmented span { display: block; padding: 6px 18px; border-radius: 8px; font-weight: 500; }
@@ -94,12 +120,12 @@ details .group { margin-top: 10px; }
 .swatch[aria-checked=true] { outline: 2.5px solid var(--accent); outline-offset: -2px; }
 
 .actions { padding: 14px 18px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); display: grid; gap: 8px; }
-.primary { width: 100%; min-height: 46px; border-radius: 13px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 16px; }
-.primary:hover { filter: brightness(1.07); } .primary:active { filter: brightness(.92); }
+.primary { width: 100%; min-height: 46px; border-radius: 13px; background: var(--primary); color: var(--on-primary); font-weight: 600; font-size: 16px; }
+.primary:hover { opacity: .9; } .primary:active { opacity: .78; }
 .secondary { display: grid; grid-template-columns: repeat(3, 1fr) 1.7fr; gap: 6px 8px; }
 .secondary p { font-size: 13px; color: var(--muted); padding: 2px 4px 0; grid-column: span 3; } .secondary p + p { grid-column: auto; }
-.secondary button { min-height: 38px; padding: 0 4px; border-radius: 10px; background: var(--fill); font-weight: 500; white-space: nowrap; }
-.secondary button:hover { background: var(--fill-2); }
+.secondary button { min-height: 38px; padding: 0 4px; border-radius: 10px; background: var(--fill-2); font-weight: 500; white-space: nowrap; }
+.secondary button:hover { background: var(--track); }
 dialog { max-width: 400px; padding: 26px; border: 0; border-radius: 22px; background: var(--panel); color: var(--text); box-shadow: 0 20px 60px #0006; }
 dialog::backdrop { background: #0006; }
 dialog h2 { margin: 0 0 8px; font-size: 20px; } dialog ul { padding-left: 20px; } dialog li { margin: 8px 0; } dialog form { margin-top: 18px; }
